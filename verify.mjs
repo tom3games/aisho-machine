@@ -20,7 +20,7 @@ async function t(name, fn) {
 const expect = (c, msg) => { if (!c) throw new Error(msg) }
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 const NAME_A = 'ゆうたろう', NAME_B = 'Zephyrine'
-const AFF = 'https://ac.cross-system.com/H558ec8Ha0ffaf0N/cl/?bId=ea9Uac13&param4=A3503_00'
+const AFF = 'https://ac.cross-system.com/H558ec8Ha0ffaf0N/cl/?bId=6f9c59a0'
 
 async function open(browser, opts = {}, { affEmpty = false } = {}) {
   const ctx = await browser.newContext({ locale: 'ja-JP', viewport: { width: 390, height: 844 }, ...opts })
