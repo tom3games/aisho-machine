@@ -21,7 +21,7 @@
 :root{--enamel:#e6dbc0;--ink:#2b2219;--amber:#ffb02e;--red:#a3301f;--brass:#b8913f;--dot:"DotGothic16",ui-monospace,monospace;--plate:"Zen Antique","Hiragino Mincho ProN",serif;--hand:"Yomogi","Hiragino Maru Gothic ProN",sans-serif;--sans:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#1f2a26}
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--sans);color:#f1e6cc;overflow:hidden;height:100svh;
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--sans);color:#f1e6cc;overflow:hidden;height:100%;
  background:
   radial-gradient(ellipse 60% 38% at 50% 0%,rgba(255,196,110,.30),transparent 70%),
   linear-gradient(transparent 84%,#2a1f17 84%,#1b140f 100%),
@@ -135,6 +135,7 @@ body.play #tPanel,body.end #tPanel{display:none}
 }
 /* 背の低い画面: スタート画面の広告の上下の余白を詰める（広告の枠 #tmStartAd は横丁が足す） */
 @media (max-height:720px){#tmStartAd{margin-top:26px!important;margin-bottom:12px!important}}
+html{height:100%}
 </style>
 </head>
 <body>
