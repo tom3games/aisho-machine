@@ -497,7 +497,7 @@
     $('#nA').placeholder = u.you; $('#nB').placeholder = u.them
     $('#startTxt').textContent = u.start; $('#bRand').textContent = u.pickRandom; $('#bHow').textContent = u.how
     $('#bLang').textContent = lang === 'ja' ? 'EN' : 'JA'
-    $('#bSave').textContent = u.save; $('#bPost').textContent = u.post; $('#bAgain').textContent = u.again
+    $('#bPost').textContent = u.post; $('#bAgain').textContent = u.again
     $('#loadTxt').textContent = u.load
     $('#howH').textContent = u.how; $('#howClose').textContent = u.back
     $('#howBody').innerHTML = u.howBody.map(t => `<p>${t}</p>`).join('') + `<small>${u.credits}<br><a href="privacy.html" target="_blank" rel="noopener">${u.privacy}</a></small>`
@@ -537,7 +537,6 @@
   on('#bAgain', again)
   on('#bLang', () => { lang = lang === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('aisho.lang', lang) } catch (e) {} applyLang() })
   on('#bMute', () => { muted = !muted; Snd.init(); Snd.setMute(muted); try { localStorage.setItem('aisho.mute', muted ? '1' : '0') } catch (e) {} setMuteIco() })
-  on('#bSave', () => { window.TM && TM.share('save'); $('#rc').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'aisho-machine.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000) }) })
   on('#bPost', () => {
     window.TM && TM.share('x')
     const u = U(), [pv, pt2] = pctText(R)
