@@ -122,6 +122,10 @@ body.play #tPanel,body.end #tPanel{display:none}
 .agRow>:first-child{flex:1 1 auto;min-width:0;width:auto!important}
 .agRow .xSq{flex:none;box-sizing:border-box;width:44px;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border:0;border-radius:6px;background:#000;color:#fff;box-shadow:0 4px 0 #3a3f47;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .agRow .xSq svg{width:44%;height:44%;fill:currentColor;stroke:none}
+.stRow{box-sizing:border-box;display:flex;gap:10px;align-items:stretch;justify-content:center;width:100%;flex:none}
+.stRow>:first-child{flex:1 1 auto;min-width:0;width:auto!important}
+.stRow .qSq{flex:none;box-sizing:border-box;width:52px;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:2px solid rgba(255,255,255,.75);box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:none}
+.stRow .qSq svg{width:50%;height:50%}
 </style>
 </head>
 <body>
@@ -231,8 +235,8 @@ body.play #tPanel,body.end #tPanel{display:none}
   <p id="tLab"></p>
   <div class="names"><input id="nA" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"><b>×</b><input id="nB" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div>
   <p id="nameMsg"></p>
-  <button id="bStart"><i></i><span id="startTxt"></span></button>
-  <div class="tLinks"><button id="bRand"></button><button id="bHow"></button></div>
+  <div class="stRow"><button id="bStart"><i></i><span id="startTxt"></span></button><button id="bHow" class="qSq" type="button" aria-label="遊び方"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.2a3.1 3.1 0 1 1 4.6 2.7c-1 .6-1.6 1.2-1.6 2.4M12 17.8h.01" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="tLinks"><button id="bRand"></button></div>
 </section>
 
 <div id="tut" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 40c-3-5-7-10-7-13 0-2 2-3 4-1l4 4V8a3 3 0 0 1 6 0v12l2-1a3 3 0 0 1 5 1l1 1a3 3 0 0 1 4 2l1 1a3 3 0 0 1 4 3v6c0 4-2 7-4 9z" fill="#fff" stroke="#2b2219" stroke-width="2" stroke-linejoin="round"/></svg><span id="tutTxt"></span></div>
@@ -276,8 +280,9 @@ body.play #tPanel,body.end #tPanel{display:none}
 <script src="sfx.js?v=2"></script>
 <script src="config.js?v=2"></script>
 <script src="data.js?v=1"></script>
-<script src="game.js?v=4"></script>
+<script src="game.js?v=5"></script>
 <script src="support.js?v=5" data-ja="缶コーヒー" data-en="a can of coffee"></script>
 <script>(function(){var g=document.querySelector('.agRow');if(!g)return;var a=g.firstElementChild,x=g.lastElementChild;function f(){var h=a.offsetHeight;if(h>8)x.style.width=h+'px'}if(window.ResizeObserver)new ResizeObserver(f).observe(a);f()})()</script>
+<script>(function(){var a=document.getElementById('bStart'),x=document.getElementById('bHow');if(!a||!x)return;function f(){var h=Math.max(a.offsetHeight,44);if(a.offsetHeight>8)x.style.width=h+'px'}if(window.ResizeObserver)new ResizeObserver(f).observe(a);f()})()</script>
 </body>
 </html>

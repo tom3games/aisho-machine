@@ -495,7 +495,7 @@
     $('#plateT').textContent = u.plate; $('#plateT').setAttribute('style', lang === 'ja' ? '' : 'font-size:17px')
     $('#tapeT').textContent = u.tape; $('#tLab').textContent = u.lab
     $('#nA').placeholder = u.you; $('#nB').placeholder = u.them
-    $('#startTxt').textContent = u.start; $('#bRand').textContent = u.pickRandom; $('#bHow').textContent = u.how
+    $('#startTxt').textContent = u.start; $('#bRand').textContent = u.pickRandom; $('#bHow').setAttribute('aria-label', u.how)
     $('#bLang').textContent = lang === 'ja' ? 'EN' : 'JA'
     $('#bPost').setAttribute('aria-label', u.post); $('#bAgain').textContent = u.again
     $('#loadTxt').textContent = u.load
