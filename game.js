@@ -497,7 +497,7 @@
     $('#nA').placeholder = u.you; $('#nB').placeholder = u.them
     $('#startTxt').textContent = u.start; $('#bRand').textContent = u.pickRandom; $('#bHow').textContent = u.how
     $('#bLang').textContent = lang === 'ja' ? 'EN' : 'JA'
-    $('#bPost').textContent = u.post; $('#bAgain').textContent = u.again
+    $('#bPost').setAttribute('aria-label', u.post); $('#bAgain').textContent = u.again
     $('#loadTxt').textContent = u.load
     $('#howH').textContent = u.how; $('#howClose').textContent = u.back
     $('#howBody').innerHTML = u.howBody.map(t => `<p>${t}</p>`).join('') + `<small>${u.credits}<br><a href="privacy.html" target="_blank" rel="noopener">${u.privacy}</a></small>`
