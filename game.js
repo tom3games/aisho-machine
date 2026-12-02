@@ -4,12 +4,28 @@
   const $ = s => document.querySelector(s)
   const NS = 'http://www.w3.org/2000/svg'
   const svg = $('#mSvg')
-  let lang = /^ja/i.test(navigator.language || 'ja') ? 'ja' : 'en'
-  try { const l = localStorage.getItem('aisho.lang'); if (l === 'ja' || l === 'en') lang = l } catch (e) {}
+  // 言語: ?lang=ko などで固定して開ける。無ければ保存値、無ければ端末の言語（2026-12-02 韓国語版）
+  const LANGS = ['ja', 'en', 'ko'], LANG_LABEL = { ja: 'JA', en: 'EN', ko: '한국' }
+  let lang = (n => /^ja/i.test(n) ? 'ja' : /^ko/i.test(n) ? 'ko' : 'en')(navigator.language || 'ja')
+  try { const l = localStorage.getItem('aisho.lang'); if (LANGS.includes(l)) lang = l } catch (e) {}
+  { const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2); if (LANGS.includes(q)) lang = q }
+  const S3 = (ja, en, ko) => lang === 'ja' ? ja : lang === 'ko' ? ko : en
+  // 言語: ボタンで3つの一覧を開いて選ぶ。外を押すと閉じ、その1回は下に通さない（2026-12-02）
+  const LANG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2;flex:none;vertical-align:middle"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'
+  function langMenu(open) { const m = document.getElementById('langMenu'), b = document.getElementById('bLang'); m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (!open) return; const r = b.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth; let top = r.bottom + 6; if (top + mh > innerHeight - 4) top = Math.max(4, r.top - mh - 6); m.style.top = Math.round(top) + 'px'; if (r.right - mw < 4) { m.style.left = Math.round(Math.max(4, r.left)) + 'px'; m.style.right = 'auto' } else { m.style.right = Math.max(4, Math.round(innerWidth - r.right)) + 'px'; m.style.left = 'auto' } }
+  function langButton() { document.getElementById('bLang').innerHTML = LANG_ICON + LANG_LABEL[lang]; document.querySelectorAll('#langMenu [data-l]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.l === lang))) }
+  function bindLangMenu(pick) {
+    document.getElementById('bLang').addEventListener('click', e => { e.stopPropagation(); langMenu(document.getElementById('langMenu').hidden) })
+    document.querySelectorAll('#langMenu [data-l]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); langMenu(false); pick(b.dataset.l) }))
+    const shut = e => { const m = document.getElementById('langMenu'); if (m.hidden || e.target.closest('#langMenu,#bLang')) return; if (e.type === 'click') langMenu(false); e.preventDefault(); e.stopPropagation() }
+    for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) document.addEventListener(ev, shut, { capture: true, passive: false })
+  }
+
   let muted = false
   try { muted = localStorage.getItem('aisho.mute') === '1' } catch (e) {}
   const U = () => D.ui[lang]
-  const L = a => a[lang === 'ja' ? 0 : 1]
+  // 韓国語は ko.js の辞書（日本語の文がキー）
+  const L = a => lang === 'ko' ? (window.AMKO[a[0]] ?? a[1]) : a[lang === 'ja' ? 0 : 1]
   const isTouch = matchMedia('(pointer:coarse)').matches
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
   const DUR = 40
@@ -375,7 +391,7 @@
   }
   function rows(r) {
     const u = U().r, ja = lang === 'ja'
-    const past = (ja ? '' : 'In a past life, ') + L(D.past[r.b.past])
+    const past = S3('', 'In a past life, ', '전생에 ') + L(D.past[r.b.past])
     let out = [
       ['type', u.type, L(D.type[r.b.type])],
       ['past', u.past, past],
@@ -385,7 +401,7 @@
     if (r.tier >= 2) { const i = out.findIndex(o => o[0] === r.swap); out[i][2] = L(D.broken[r.bk[0]]) }
     if (r.tier === 3) {
       const o = out.findIndex(o => o[0] === (r.swap === 'past' ? 'future' : 'past')); out[o][2] = L(D.broken[r.bk[1]])
-      out[3][2] = ja ? '消火器' : 'A fire extinguisher'
+      out[3][2] = S3('消火器', 'A fire extinguisher', '소화기')
     }
     return out
   }
@@ -395,7 +411,7 @@
   async function drawReceipt() {
     const c = $('#rc'), x = c.getContext('2d'), r = R, u = U(), W = c.width, H = c.height
     const [pv, pt2] = pctText(r), rs = rows(r)
-    const DOT = '"DotGothic16", ui-monospace, monospace'
+    const DOT = '"DotGothic16", "Nanum Gothic Coding", ui-monospace, monospace'
     const all = [u.r.head, nameA, nameB, pv, pt2, u.r.foot, u.cond[r.tier], u.mech[r.mech], u.stamp, ...rs.flat()].join('')
     try { await Promise.race([document.fonts.load(`28px ${DOT}`, all), new Promise(ok => setTimeout(ok, 2500))]) } catch (e) {}
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H)
@@ -490,19 +506,19 @@
   // ---- 文言
   function applyLang() {
     const u = U(); document.documentElement.lang = lang
-    document.title = lang === 'ja' ? '相性診断マシン（壊れてる）名前で恋愛・友達の相性診断' : 'The Compatibility Machine (Broken)'
-    $('#tTitle').innerHTML = lang === 'ja' ? '相性診断マシン<small>（壊れてる）</small>' : 'The Compatibility Machine<small>(broken)</small>'
+    document.title = S3('相性診断マシン（壊れてる）名前で恋愛・友達の相性診断', 'The Compatibility Machine (Broken)', '궁합 진단 머신 (고장 남) 이름으로 보는 연애·친구 궁합')
+    $('#tTitle').innerHTML = S3('相性診断マシン<small>（壊れてる）</small>', 'The Compatibility Machine<small>(broken)</small>', '궁합 진단 머신<small>(고장 남)</small>')
     $('#plateT').textContent = u.plate; $('#plateT').setAttribute('style', lang === 'ja' ? '' : 'font-size:17px')
     $('#tapeT').textContent = u.tape; $('#tLab').textContent = u.lab
     $('#nA').placeholder = u.you; $('#nB').placeholder = u.them
     $('#startTxt').textContent = u.start; $('#bRand').textContent = u.pickRandom; $('#bHow').setAttribute('aria-label', u.how)
-    $('#bLang').textContent = lang === 'ja' ? 'EN' : 'JA'
+    langButton()
     $('#bPost').setAttribute('aria-label', u.post); $('#bAgain').textContent = u.again
     $('#loadTxt').textContent = u.load
     $('#howH').textContent = u.how; $('#howClose').textContent = u.back
     $('#howBody').innerHTML = u.howBody.map(t => `<p>${t}</p>`).join('') + `<small>${u.credits}<br><a href="privacy.html" target="_blank" rel="noopener">${u.privacy}</a></small>`
     $('#nameMsg').textContent = ''
-    $('#dialNg').textContent = lang === 'ja' ? '測定不能' : 'N/A'
+    $('#dialNg').textContent = S3('測定不能', 'N/A', '측정 불가')
     if (R && !$('#vEnd').hidden) { drawReceipt(); aff() }
     if (tutFor) showTut(tutFor)
   }
@@ -526,7 +542,7 @@
   }
   function randomNames() {
     const p = D.presets[Math.floor(Math.random() * D.presets.length)]
-    const [a, b] = lang === 'ja' ? p[0] : p[1]
+    const [a, b] = lang === 'ja' ? p[0] : lang === 'ko' ? p[2] : p[1]
     $('#nA').value = a; $('#nB').value = b; $('#nameMsg').textContent = ''
   }
   const on = (s, f) => $(s).addEventListener('click', f)
@@ -535,7 +551,7 @@
   on('#bHow', () => { $('#how').hidden = false })
   on('#howClose', () => { $('#how').hidden = true })
   on('#bAgain', again)
-  on('#bLang', () => { lang = lang === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('aisho.lang', lang) } catch (e) {} applyLang() })
+  bindLangMenu(l => { lang = l; try { localStorage.setItem('aisho.lang', lang) } catch (e) {} applyLang() })
   on('#bMute', () => { muted = !muted; Snd.init(); Snd.setMute(muted); try { localStorage.setItem('aisho.mute', muted ? '1' : '0') } catch (e) {} setMuteIco() })
   on('#bPost', () => {
     window.TM && TM.share('x')
@@ -551,6 +567,7 @@
 
   // ---- 検証用の窓口
   window.aisho = {
+    setLang: l => { lang = l; applyLang() },
     base, norm,
     state: () => S && { t: S.t, br: S.br, temp: S.temp, ev: Object.keys(S.ev), fixes: S.fixes, blows: S.blows, fails: S.fails, over: S.over, log: S.log.slice() },
     ev: k => S && S.ev[k] && { ...S.ev[k], pos: k === 'lever' ? leverPos(S.ev[k]) : undefined },
