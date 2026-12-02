@@ -21,7 +21,7 @@ window.AMKO = {"相性診断マシン（壊れてる）":"궁합 진단 머신 (
 "ただし壊れかけです。調子の悪い所が光ったら直してください。<b>針が止まったら横を叩く</b>、<b>煙が出たらこすってあおぐ</b>、<b>歯車が噛んだらランプが緑の時にレバーを引く</b>、<b>コンセントが抜けかけたら押しこむ</b>。":"단, 고장 나기 직전입니다. 상태가 나쁜 곳이 빛나면 고쳐 주세요. <b>바늘이 멈추면 옆을 두드린다</b>, <b>연기가 나면 문질러서 부친다</b>, <b>톱니가 걸리면 램프가 초록일 때 레버를 당긴다</b>, <b>플러그가 빠지려 하면 꽂아 넣는다</b>.",
 "最後に結果の紙が出ます。同じ二人なら同じ相性が出ます。機械の調子しだいで、ですが。":"마지막에 결과 종이가 나옵니다. 같은 두 사람이면 같은 궁합이 나옵니다. 기계 상태에 따라서지만요.",
 "名前はこの端末の中だけで使います。どこにも送らず、保存もしません。":"이름은 이 기기 안에서만 씁니다. 어디에도 보내지 않고 저장하지도 않습니다.",
-"音: CC0 / Public domain の録音素材（rubberduck・Kenney・artisticdude・Vinrax・Iwan Sounds and DIY・Oreocooke・cori ほか）":"소리: CC0 / Public domain 녹음 소재 (rubberduck·Kenney·artisticdude·Vinrax·Iwan Sounds and DIY·Oreocooke·cori 외)",
+"音: CC0 / Public domain の録音素材（rubberduck・Kenney・artisticdude・Vinrax・Iwan Sounds and DIY・Oreocooke・cori ほか）":"소리: CC0 / Public domain 녹음 소재 (rubberduck, Kenney, artisticdude, Vinrax, Iwan Sounds and DIY, Oreocooke, cori 외)",
 "たたく":"두드리기",
 "こすってあおぐ":"문질러서 부치기",
 "ドラッグであおぐ":"드래그로 부치기",
