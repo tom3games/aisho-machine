@@ -446,7 +446,7 @@
     // 行（左寄せ・折り返し）
     x.textAlign = 'left'
     let y = 516
-    const wrap = (t, maxW) => { const out = []; let line = ''; for (const ch of (lang === 'ja' ? [...t] : t.split(/(?<= )/))) { if (x.measureText(line + ch).width > maxW && line) { out.push(line); line = ch.trimStart() } else line += ch } if (line) out.push(line); return out }
+    const wrap = (t, maxW) => { const out = []; let line = ''; for (const ch of (lang === 'ja' ? [...t] : t.replace(/ /g, ' \u0000').replace(/\u0000$/, '').split('\u0000'))) { if (x.measureText(line + ch).width > maxW && line) { out.push(line); line = ch.trimStart() } else line += ch } if (line) out.push(line); return out }
     for (const [k, lab, val0] of rs) {
       let val = val0
       if (r.tier === 3 && k === 'type') { const g = mul(r.glitch + 7); val = [...val].map(ch => g() < .3 ? '■' : ch).join('') }
