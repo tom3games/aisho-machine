@@ -138,6 +138,8 @@ body.play #tPanel,body.end #tPanel{display:none}
 }
 /* 背の低い画面: スタート画面の広告の上下の余白を詰める（広告の枠 #tmStartAd は横丁が足す） */
 @media (max-height:720px){#tmStartAd{margin-top:26px!important;margin-bottom:12px!important}}
+/* 背の高い画面: 広告の場所のため、操作の帯を高くして機械の絵を少し小さくする */
+@media (min-height:721px){#tPanel{height:calc(50svh + var(--inapp-bot,0px));justify-content:flex-end}#stage{bottom:calc(50svh + var(--inapp-bot,0px))}}
 html{height:100%}
 /* 言語は押すと3つから選ぶ（2026-12-02 本人「3つから選べる形に」）。ボタンには地球と今の言語と ▾ */
 #bLang:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;width:auto!important;min-width:44px;padding-left:8px!important;padding-right:8px!important}
